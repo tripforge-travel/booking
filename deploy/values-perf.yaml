@@ -1,7 +1,7 @@
 # booking: perf environment.
 image:
   repository: __ECR_REGISTRY__/tripforge/booking
-  tag: 0.1.0-a1de705
+  tag: 0.1.0-73768bc
 replicas: 2
 resources:
   requests:
