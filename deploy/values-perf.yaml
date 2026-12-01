@@ -1,0 +1,29 @@
+# booking: perf environment.
+image:
+  repository: __ECR_REGISTRY__/tripforge/booking
+  tag: 0.1.0-0000000
+
+replicas: 2
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 768Mi
+  limits:
+    memory: 1Gi
+
+env:
+  # the perf RDS PostgreSQL endpoint (set by the platform team)
+  DB_HOST: __RDS_ENDPOINT__
+  DB_NAME: booking_perf
+
+secrets:
+  - { env: DB_USERNAME, key: tripforge/perf/booking/db, property: username }
+  - { env: DB_PASSWORD, key: tripforge/perf/booking/db, property: password }
+
+config:
+  booking:
+    # spec section 5: 1 million past bookings across 200,000 customers
+    seed:
+      past-bookings: 1000000
+      customers: 200000

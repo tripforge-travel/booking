@@ -1,0 +1,20 @@
+# booking: common values for the platform's tripforge-service chart.
+service:
+  name: booking
+  team: booking
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+env:
+  # services booking calls
+  FLIGHTS_URL: http://flights.tripforge-shopping.svc.cluster.local:8080
+  HOTELS_URL: http://hotels.tripforge-shopping.svc.cluster.local:8080
+  CARS_URL: http://cars.tripforge-shopping.svc.cluster.local:8080
+  PRICING_URL: http://pricing.tripforge-shopping.svc.cluster.local:8080
+  CUSTOMER_URL: http://customer.tripforge-customer.svc.cluster.local:8080
+  FRAUD_URL: http://fraud.tripforge-booking.svc.cluster.local:8080
+  PAYMENTS_URL: http://payments.tripforge-booking.svc.cluster.local:8080
+  # PostgreSQL (host and database name per environment)
+  DB_PORT: "5432"
