@@ -11,7 +11,7 @@ resources:
     memory: 1Gi
 env:
   # the perf RDS PostgreSQL endpoint (set by the platform team)
-  DB_HOST: __RDS_ENDPOINT__
+  DB_HOST: assay-perf.cbgo4msoq86y.us-east-2.rds.amazonaws.com
   DB_NAME: booking_perf
 secrets:
   - {env: DB_USERNAME, key: tripforge/perf/booking/db, property: username}
